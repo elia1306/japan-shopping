@@ -102,7 +102,7 @@
               </svg>
             </button>
             <h1 class="truncate text-base font-bold text-[#333330] sm:text-xl">日本好好買</h1>
-            <span class="shrink-0 rounded-full border border-[#D8D5CC] bg-white px-2 py-0.5 text-[10px] font-medium text-[#7A7974]">v3.2</span>
+            <span class="shrink-0 rounded-full border border-[#D8D5CC] bg-white px-2 py-0.5 text-[10px] font-medium text-[#7A7974]">v3.3</span>
           </div>
 
           <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -203,15 +203,11 @@
           </select>
           <select id="select-sort" aria-label="排序方式" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100">
             <option value="newest">最新評估</option>
-            <option value="rec-first">推薦優先</option>
+            <option value="rec-first">分數由高到低</option>
             <option value="price-asc">參考價由低到高</option>
             <option value="price-desc">參考價由高到低</option>
           </select>
-          <button id="btn-reset-filters-inline" type="button" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100">重設篩選</button>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="mr-1 text-xs font-semibold uppercase tracking-wider text-slate-400">評估結論</span>
-          <div id="rec-pills" class="flex flex-wrap gap-1.5"></div>
+          <button id="btn-reset-filters-inline" type="button" class="rounded-full border border-[#D8D5CC] bg-white px-3.5 py-2 text-xs font-medium text-[#4A4A48] transition hover:bg-[#F7F6F2]">重設篩選</button>
         </div>
       </div>
     </section>
@@ -316,10 +312,11 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <input type="hidden" id="field-recommendation" value="推薦購買" />
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label for="field-category" class="mb-1 block text-sm font-medium text-slate-700">分類</label>
-            <input id="field-category" type="text" list="category-suggestions" placeholder="預設：待分類" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
+            <label for="field-category" class="mb-1 block text-sm font-medium text-[#333330]">分類</label>
+            <input id="field-category" type="text" list="category-suggestions" placeholder="預設：待分類" class="w-full rounded-xl border border-[#D8D5CC] bg-[#F7F6F2]/60 px-3 py-2 text-sm text-[#333330] outline-none focus:border-[#2C4A57] focus:bg-white focus:ring-2 focus:ring-[#DFEAEE]" />
             <datalist id="category-suggestions">
               <option value="化妝品"></option>
               <option value="保養品"></option>
@@ -331,15 +328,8 @@
             </datalist>
           </div>
           <div>
-            <label for="field-recommendation" class="mb-1 block text-sm font-medium text-slate-700">推薦標籤</label>
-            <select id="field-recommendation" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
-              <option value="推薦購買">推薦購買</option>
-              <option value="暫不推薦">暫不推薦</option>
-            </select>
-          </div>
-          <div>
-            <label for="field-price-num" class="mb-1 block text-sm font-medium text-slate-700">目前參考價 (NT$)</label>
-            <input id="field-price-num" type="number" min="0" placeholder="例：950（供清單顯示，不記錄價格歷史）" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
+            <label for="field-price-num" class="mb-1 block text-sm font-medium text-[#333330]">目前參考價 (NT$)</label>
+            <input id="field-price-num" type="number" min="0" placeholder="例：950（供清單顯示，不記錄價格歷史）" class="w-full rounded-xl border border-[#D8D5CC] bg-[#F7F6F2]/60 px-3 py-2 text-sm text-[#333330] outline-none focus:border-[#2C4A57] focus:bg-white focus:ring-2 focus:ring-[#DFEAEE]" />
           </div>
         </div>
 
@@ -1122,9 +1112,9 @@
 
       list.sort((a, b) => {
         if (filters.sortBy === 'rec-first') {
-          const oa = (REC_STYLES[a.recommendation] || { order: 9 }).order;
-          const ob = (REC_STYLES[b.recommendation] || { order: 9 }).order;
-          return oa - ob;
+          const sa = normalizeScore10(a.suitabilityScore) ?? -1;
+          const sb = normalizeScore10(b.suitabilityScore) ?? -1;
+          if (sb !== sa) return sb - sa;
         }
         if (filters.sortBy === 'price-asc') {
           return (a.priceNumeric || 9999999) - (b.priceNumeric || 9999999);
@@ -1175,18 +1165,20 @@
         }">${escapeHtml(cat)}</button>`;
       }).join('');
 
-      const recs = ['全部', '推薦購買', '暫不推薦'];
       const recContainer = document.getElementById('rec-pills');
-      recContainer.innerHTML = recs.map(rec => {
-        const active = filters.recommendation === rec;
-        let cls = active
-          ? 'bg-[#DFEAEE] text-[#2C4A57] border border-[#B8CDD6] font-semibold'
-          : 'bg-white text-[#5C5B57] border border-[#D8D5CC] hover:bg-[#F2F1EC]';
-        if (active && rec === '推薦購買') cls = 'bg-[#E6ECE8] text-[#2E4A38] border border-[#B8CCC0] font-semibold';
-        if (active && rec === '暫不推薦') cls = 'bg-[#F4E3E1] text-[#6E352E] border border-[#DFC0BC] font-semibold';
+      if (recContainer) {
+        const recs = ['全部', '推薦購買', '暫不推薦'];
+        recContainer.innerHTML = recs.map(rec => {
+          const active = filters.recommendation === rec;
+          let cls = active
+            ? 'bg-[#DFEAEE] text-[#2C4A57] border border-[#B8CDD6] font-semibold'
+            : 'bg-white text-[#5C5B57] border border-[#D8D5CC] hover:bg-[#F2F1EC]';
+          if (active && rec === '推薦購買') cls = 'bg-[#E6ECE8] text-[#2E4A38] border border-[#B8CCC0] font-semibold';
+          if (active && rec === '暫不推薦') cls = 'bg-[#F4E3E1] text-[#6E352E] border border-[#DFC0BC] font-semibold';
 
-        return `<button type="button" data-rec="${escapeHtml(rec)}" class="rec-pill rounded-full px-3 py-1 text-xs font-medium transition ${cls}">${escapeHtml(rec)}</button>`;
-      }).join('');
+          return `<button type="button" data-rec="${escapeHtml(rec)}" class="rec-pill rounded-full px-3 py-1 text-xs font-medium transition ${cls}">${escapeHtml(rec)}</button>`;
+        }).join('');
+      }
 
       const brands = Array.from(new Set(items.map(i => normalizeBrand(i.brand)).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'zh-Hant'));
       const brandSelect = document.getElementById('select-brand');
@@ -1277,8 +1269,8 @@
       grid.innerHTML = filtered.map(item => {
         const hasImg = Boolean(item.image);
         const score10 = normalizeScore10(item.suitabilityScore);
-        const isSuitable = item.recommendation === '推薦購買' || (score10 != null && score10 >= 7);
-        const showBadge = score10 != null || isSuitable;
+        const isSuitable = score10 != null && score10 >= 7;
+        const showBadge = score10 != null;
         const badgeBg = isSuitable ? 'bg-[#2E4A38]/90 text-white' : 'bg-[#333330]/90 text-white';
         const statusPillClass = item.purchaseStatus === '已購買'
           ? 'bg-[#E6ECE8]/95 text-[#2E4A38] border-[#B8CCC0]'
@@ -1306,7 +1298,7 @@
                     <svg class="h-3.5 w-3.5 fill-amber-300 text-amber-300" viewBox="0 0 20 20" fill="currentColor">
                       <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                     </svg>
-                    ${score10 != null ? `推薦指數 ${escapeHtml(score10)}/10` : '推薦購買'}
+                    ${escapeHtml(score10)}/10 分
                   </span>
                 </div>
               ` : ''}
@@ -1435,11 +1427,7 @@
         </div>
         <div class="p-6 sm:p-8">
           <div class="mb-3 flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${recBadgeClass}">
-              <span class="h-1.5 w-1.5 rounded-full ${recDotClass}"></span>
-              ${escapeHtml(displayRec)}
-            </span>
-            ${score10 != null ? `<span class="inline-flex items-center gap-1 rounded-full bg-[#333330] px-3 py-1 text-xs font-semibold text-[#F7F6F2]">★ 推薦指數 ${escapeHtml(score10)}/10</span>` : ''}
+            ${score10 != null ? `<span class="inline-flex items-center gap-1 rounded-full bg-[#333330] px-3 py-1 text-xs font-semibold text-[#F7F6F2]">★ Gemini 評分 ${escapeHtml(score10)}/10</span>` : ''}
             <span class="rounded-full border border-[#D8D5CC] bg-[#F7F6F2] px-3 py-1 text-xs font-medium text-[#2C4A57]">${escapeHtml(item.category)}</span>
             ${item.purchaseStatus && item.purchaseStatus !== '尚未列入'
               ? `<span class="rounded-full bg-[#F5EBDC] px-3 py-1 text-xs font-medium text-[#6B4E1B]">${escapeHtml(item.purchaseStatus)}</span>`
