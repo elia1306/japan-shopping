@@ -40,16 +40,16 @@
       box-shadow: 0 0 0 #24242B;
     }
     article.group {
-      border: 2.5px solid #24242B !important;
+      border: 1.5px solid #E5DFD7 !important;
       border-radius: 22px !important;
       background-color: #FFFFFF !important;
-      box-shadow: 0 4px 0 #24242B !important;
+      box-shadow: 0 4px 14px rgba(36, 36, 43, 0.08) !important;
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
     @media (hover: hover) {
       article.group:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 0 #24242B !important;
+        box-shadow: 0 10px 24px rgba(36, 36, 43, 0.14) !important;
       }
     }
     .line-clamp-2 {
@@ -109,7 +109,7 @@
               </svg>
             </button>
             <h1 class="truncate text-lg font-bold tracking-tight text-[#24242B] sm:text-2xl">♥ 日本好好買 ♥</h1>
-            <span class="shrink-0 rounded-full border-2 border-[#24242B] bg-[#E35B48] px-2 py-0.5 text-[10px] font-bold text-white">v2.15</span>
+            <span class="shrink-0 rounded-full border-2 border-[#24242B] bg-[#E35B48] px-2 py-0.5 text-[10px] font-bold text-white">v2.16</span>
           </div>
 
           <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -1311,13 +1311,11 @@
         const isSuitable = score10 != null && score10 >= 7;
         const showBadge = score10 != null;
         const badgeBg = isSuitable ? 'bg-[#2E4A38]/90 text-white' : 'bg-[#333330]/90 text-white';
-        const topBarClass = 'bg-[#EF9987]/30';
         const statusPillClass = (item.purchaseStatus === '放棄' || item.purchaseStatus === '不考慮')
           ? 'bg-[#E35B48]/90 text-white border-[#C85B41]'
           : 'bg-[#F0C258]/95 text-[#24242B] border-[#D9A343]';
         return `
           <article class="group flex flex-col overflow-hidden">
-            <div class="h-1.5 w-full ${topBarClass}"></div>
             <!-- Large Product Image -->
             <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#F7F6F2]">
               ${hasImg
