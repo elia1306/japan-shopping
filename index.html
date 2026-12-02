@@ -92,6 +92,13 @@
 
   <!-- Top Header -->
   <header class="sticky top-0 z-30 border-b border-[#E5DFD7] bg-[#FAF8F4]/95 backdrop-blur-md">
+    <div class="grid h-1.5 w-full grid-cols-5">
+      <div class="bg-[#9BB1C4]"></div>
+      <div class="bg-[#A3BEB9]"></div>
+      <div class="bg-[#EDB958]"></div>
+      <div class="bg-[#E27358]"></div>
+      <div class="bg-[#EEC1B7]"></div>
+    </div>
     <div class="mx-auto max-w-7xl px-3 py-2.5 sm:px-6 sm:py-4 lg:px-8">
       <div class="flex flex-col gap-2">
         <div class="flex items-center justify-between gap-2">
@@ -102,7 +109,7 @@
               </svg>
             </button>
             <h1 class="truncate text-lg font-bold tracking-tight text-[#2B303A] sm:text-2xl">♥ 日本好好買 ♥</h1>
-            <span class="shrink-0 rounded-full border border-[#DCD5CC] bg-[#EDB958] px-2 py-0.5 text-[10px] font-bold text-[#2B303A]">v2.3</span>
+            <span class="shrink-0 rounded-full border border-[#DCD5CC] bg-[#EDB958] px-2 py-0.5 text-[10px] font-bold text-[#2B303A]">v2.4</span>
           </div>
 
           <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -140,42 +147,42 @@
   <main class="mx-auto max-w-7xl px-4 py-5 pb-24 sm:px-6 sm:py-6 sm:pb-10 lg:px-8">
 
     <!-- Personal Profile Banner (Collapsible) -->
-    <section aria-label="個人化設定" class="ehon-box mb-4 bg-[#A8D3E6]/35 px-4 py-2.5">
+    <section aria-label="個人化設定" class="ehon-box mb-4 !bg-[#EEC1B7]/28 px-4 py-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <button id="btn-toggle-profile" type="button" aria-expanded="false" class="inline-flex items-center gap-2 text-xs font-bold text-[#3E3A39] sm:text-sm">
+        <button id="btn-toggle-profile" type="button" aria-expanded="false" class="inline-flex items-center gap-2 text-xs font-bold text-[#2B303A] sm:text-sm">
           <span>⚙️ 個人化設定</span>
-          <span id="profile-toggle-arrow" class="rounded-full border border-[#3E3A39]/40 bg-[#FFFCF6] px-2 py-0.5 text-[11px] font-bold">展開 ▾</span>
+          <span id="profile-toggle-arrow" class="rounded-full border border-[#DCD5CC] bg-white px-2 py-0.5 text-[11px] font-bold text-[#2B303A]">展開 ▾</span>
         </button>
-        <button id="btn-edit-profile-inline" type="button" class="ehon-btn w-fit shrink-0 rounded-2xl bg-[#FFFCF6] px-3 py-1 text-xs font-bold text-[#3E3A39] hover:bg-[#F6D27A]">修改個人設定</button>
+        <button id="btn-edit-profile-inline" type="button" class="ehon-btn w-fit shrink-0 rounded-2xl bg-[#EDB958] px-3 py-1 text-xs font-bold text-[#2B303A] hover:brightness-95">修改個人設定</button>
       </div>
-      <div id="profile-content" class="mt-2.5 hidden border-t border-dashed border-[#3E3A39]/25 pt-2.5">
+      <div id="profile-content" class="mt-2.5 hidden border-t border-dashed border-[#2B303A]/20 pt-2.5">
         <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm">
-          <span class="text-[#3E3A39]"><strong class="font-bold">肌膚</strong>｜<span id="profile-skin-display"></span></span>
-          <span class="text-[#3E3A39]"><strong class="font-bold">頭髮</strong>｜<span id="profile-hair-display"></span></span>
-          <span class="text-[#3E3A39]"><strong class="font-bold">其他偏好</strong>｜<span id="profile-general-display"></span></span>
+          <span class="text-[#2B303A]"><strong class="font-bold">肌膚</strong>｜<span id="profile-skin-display"></span></span>
+          <span class="text-[#2B303A]"><strong class="font-bold">頭髮</strong>｜<span id="profile-hair-display"></span></span>
+          <span class="text-[#2B303A]"><strong class="font-bold">其他偏好</strong>｜<span id="profile-general-display"></span></span>
         </div>
       </div>
     </section>
 
     <!-- Integrated Quick Filter & Category Bar + Collapsible Advanced Search -->
-    <section aria-label="篩選與搜尋" class="ehon-box mb-4 space-y-2.5 bg-[#FFFCF6] p-3 sm:mb-6 sm:p-4">
+    <section aria-label="篩選與搜尋" class="ehon-box mb-4 space-y-2.5 bg-white p-3 sm:mb-6 sm:p-4">
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <button id="btn-kpi-want" type="button" class="ehon-btn inline-flex shrink-0 items-center gap-1.5 rounded-2xl bg-[#FFFCF6] px-3 py-1.5 text-left transition hover:bg-[#F6D27A]/45 sm:px-3.5 sm:py-2">
-          <span class="text-xs font-bold text-[#3E3A39]">★ 想買</span>
-          <span id="stat-want" class="text-sm font-bold leading-none text-[#3E3A39] sm:text-base">0</span>
+        <button id="btn-kpi-want" type="button" class="ehon-btn inline-flex shrink-0 items-center gap-1.5 rounded-2xl bg-white px-3 py-1.5 text-left transition hover:bg-[#EEC1B7]/35 sm:px-3.5 sm:py-2">
+          <span class="text-xs font-bold text-[#2B303A]">★ 想買</span>
+          <span id="stat-want" class="text-sm font-bold leading-none text-[#2B303A] sm:text-base">0</span>
         </button>
-        <button id="btn-kpi-all" type="button" class="ehon-btn inline-flex shrink-0 items-center gap-1.5 rounded-2xl bg-[#FFFCF6] px-3 py-1.5 text-left transition hover:bg-slate-50 sm:px-3.5 sm:py-2">
-          <span class="text-xs font-bold text-[#3E3A39]/80">全部</span>
-          <span id="stat-total" class="text-sm font-bold leading-none text-[#3E3A39] sm:text-base">0</span>
+        <button id="btn-kpi-all" type="button" class="ehon-btn inline-flex shrink-0 items-center gap-1.5 rounded-2xl bg-white px-3 py-1.5 text-left transition hover:bg-[#9BB1C4]/25 sm:px-3.5 sm:py-2">
+          <span class="text-xs font-bold text-[#2B303A]/85">全部</span>
+          <span id="stat-total" class="text-sm font-bold leading-none text-[#2B303A] sm:text-base">0</span>
         </button>
         <div class="ml-auto flex shrink-0 items-center gap-1.5">
-          <button id="btn-toggle-display-mode" type="button" title="切換縮圖模式 / 詳細模式" aria-label="切換縮圖模式 / 詳細模式" class="ehon-btn inline-flex shrink-0 items-center gap-1 rounded-2xl bg-[#A8D3E6] px-2.5 py-1.5 text-xs font-bold text-[#3E3A39] sm:px-3 sm:py-2">
+          <button id="btn-toggle-display-mode" type="button" title="切換縮圖模式 / 詳細模式" aria-label="切換縮圖模式 / 詳細模式" class="ehon-btn inline-flex shrink-0 items-center gap-1 rounded-2xl bg-[#9BB1C4]/45 px-2.5 py-1.5 text-xs font-bold text-[#1E3142] hover:bg-[#9BB1C4]/65 sm:px-3 sm:py-2">
             <span id="btn-display-mode-icon" class="inline-flex items-center"></span>
             <span id="btn-display-mode-label">縮圖<span class="hidden sm:inline">模式</span></span>
           </button>
-          <button id="btn-toggle-advanced-search" type="button" aria-expanded="false" class="ehon-btn inline-flex shrink-0 items-center gap-1 rounded-2xl bg-[#FFFCF6] px-3 py-1.5 text-xs font-bold text-[#3E3A39] hover:bg-[#A8D3E6]/40 sm:py-2">
+          <button id="btn-toggle-advanced-search" type="button" aria-expanded="false" class="ehon-btn inline-flex shrink-0 items-center gap-1 rounded-2xl bg-[#EDB958]/35 px-3 py-1.5 text-xs font-bold text-[#6B4B12] hover:bg-[#EDB958]/55 sm:py-2">
             <span>⚙️ 篩選</span>
-            <span id="advanced-active-dot" class="hidden h-2 w-2 rounded-full bg-[#F2A497] ring-1 ring-[#3E3A39]"></span>
+            <span id="advanced-active-dot" class="hidden h-2 w-2 rounded-full bg-[#E27358] ring-1 ring-[#2B303A]"></span>
             <span id="advanced-toggle-arrow">▾</span>
           </button>
         </div>
@@ -1155,13 +1162,19 @@
       const categories = [...baseCategories, ...Array.from(new Set(extraCategories))];
       if (filters.category !== '全部' && !categories.includes(filters.category)) filters.category = '全部';
 
+      const categoryStyles = [
+        { active: 'bg-[#E27358] text-white', idle: 'bg-[#E27358]/16 text-[#7D2D1B] hover:bg-[#E27358]/28', bar: 'bg-[#E27358]' },
+        { active: 'bg-[#EEC1B7] text-[#542B23]', idle: 'bg-[#EEC1B7]/38 text-[#5C2B22] hover:bg-[#EEC1B7]/60', bar: 'bg-[#EEC1B7]' },
+        { active: 'bg-[#EDB958] text-[#2B303A]', idle: 'bg-[#EDB958]/25 text-[#6B4B12] hover:bg-[#EDB958]/42', bar: 'bg-[#EDB958]' },
+        { active: 'bg-[#A3BEB9] text-[#1F3834]', idle: 'bg-[#A3BEB9]/28 text-[#1F3834] hover:bg-[#A3BEB9]/48', bar: 'bg-[#A3BEB9]' },
+        { active: 'bg-[#9BB1C4] text-[#1E3142]', idle: 'bg-[#9BB1C4]/28 text-[#23384B] hover:bg-[#9BB1C4]/48', bar: 'bg-[#9BB1C4]' }
+      ];
       const catContainer = document.getElementById('category-pills');
-      catContainer.innerHTML = categories.map(cat => {
+      catContainer.innerHTML = categories.map((cat, idx) => {
         const active = filters.category === cat;
+        const st = categoryStyles[idx % categoryStyles.length];
         return `<button type="button" data-cat="${escapeHtml(cat)}" class="cat-pill ehon-btn shrink-0 rounded-2xl px-3 py-1.5 text-xs font-bold sm:px-3.5 sm:py-2 ${
-          active
-            ? 'bg-[#A3BEB9] text-[#1F3834]'
-            : 'bg-white text-[#2B303A] hover:bg-[#A3BEB9]/25'
+          active ? `${st.active} ring-2 ring-[#2B303A]/25` : st.idle
         }">${escapeHtml(cat)}</button>`;
       }).join('');
 
@@ -1272,11 +1285,22 @@
         const isSuitable = score10 != null && score10 >= 7;
         const showBadge = score10 != null;
         const badgeBg = isSuitable ? 'bg-[#2E4A38]/90 text-white' : 'bg-[#333330]/90 text-white';
+        const catAccentMap = {
+          '化妝品': 'bg-[#E27358]',
+          '保養品': 'bg-[#EEC1B7]',
+          '頭髮': 'bg-[#EDB958]',
+          '生活': 'bg-[#A3BEB9]',
+          '廚房': 'bg-[#9BB1C4]',
+          '衣服': 'bg-[#E27358]',
+          '藥品': 'bg-[#A3BEB9]'
+        };
+        const topBarClass = catAccentMap[item.category] || 'bg-[#9BB1C4]';
         const statusPillClass = item.purchaseStatus === '已購買'
-          ? 'bg-[#E6ECE8]/95 text-[#2E4A38] border-[#B8CCC0]'
-          : 'bg-[#F5EBDC]/95 text-[#6B4E1B] border-[#E3D3B8]';
+          ? 'bg-[#A3BEB9]/95 text-[#1F3834] border-[#8AA9A3]'
+          : 'bg-[#EDB958]/95 text-[#2B303A] border-[#D9A343]';
         return `
           <article class="group flex flex-col overflow-hidden">
+            <div class="h-1.5 w-full ${topBarClass}"></div>
             <!-- Large Product Image -->
             <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#F7F6F2]">
               ${hasImg
@@ -1314,7 +1338,7 @@
             <div class="flex flex-1 flex-col p-5">
               <div class="mb-3 flex items-start justify-between gap-2">
                 <div class="min-w-0 flex-1">
-                  ${normalizeBrand(item.brand) ? `<span class="mb-1 inline-block rounded-full bg-[#DFEAEE] px-2.5 py-0.5 text-[11px] font-medium text-[#2C4A57]">${escapeHtml(normalizeBrand(item.brand))}</span>` : ''}
+                  ${normalizeBrand(item.brand) ? `<span class="mb-1 inline-block rounded-full bg-[#9BB1C4]/30 px-2.5 py-0.5 text-[11px] font-bold text-[#23384B]">${escapeHtml(normalizeBrand(item.brand))}</span>` : ''}
                   <h2 class="text-base font-bold leading-snug text-[#333330] line-clamp-2">${escapeHtml(item.name)}</h2>
                   ${item.jpName ? `<p class="mt-1 text-xs font-medium text-[#7A7974]"><span class="mr-1 inline-block rounded bg-[#F7F6F2] px-1.5 py-0.5 text-[10px] font-medium text-[#7A7974]">日文</span>${escapeHtml(item.jpName)}</p>` : ''}
                   ${item.subtitle ? `<p class="mt-0.5 text-xs text-[#7A7974]">${escapeHtml(item.subtitle)}</p>` : ''}
@@ -1327,7 +1351,7 @@
               </div>
 
               <div class="flex-1 space-y-2.5 text-xs leading-relaxed text-[#2B303A]">
-                <div class="rounded-2xl border border-[#EDB958]/60 bg-[#EDB958]/18 p-3">
+                <div class="rounded-2xl border border-[#EDB958]/70 bg-[#EDB958]/28 p-3">
                   <div class="mb-1 flex items-center gap-1.5 font-bold text-[#6B4B12]">
                     ${isSuitable ? `<svg class="h-4 w-4 text-[#6B4B12]" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>` : ''}
                     是否適合我
@@ -1335,13 +1359,13 @@
                   <p class="whitespace-pre-line break-words">${escapeHtml(item.suitability)}</p>
                 </div>
 
-                <div class="rounded-2xl border border-[#9BB1C4]/65 bg-[#9BB1C4]/20 p-3">
+                <div class="rounded-2xl border border-[#9BB1C4]/75 bg-[#9BB1C4]/28 p-3">
                   <div class="mb-1 font-bold text-[#23384B]">近六個月評價</div>
                   <p class="line-clamp-3">${escapeHtml(item.reviews6m)}</p>
                 </div>
 
                 ${Array.isArray(item.cons) && item.cons.length ? `
-                  <div class="rounded-2xl border border-[#E27358]/45 bg-[#E27358]/12 p-3">
+                  <div class="rounded-2xl border border-[#E27358]/55 bg-[#E27358]/20 p-3">
                     <div class="mb-1 font-bold text-[#7D2D1B]">缺點 / 注意事項</div>
                     <ul class="list-disc space-y-0.5 pl-4 text-[#7D2D1B]/95">
                       ${item.cons.map(c => `<li>${escapeHtml(c)}</li>`).join('')}
@@ -1349,7 +1373,7 @@
                   </div>
                 ` : ''}
 
-                <div class="rounded-2xl border border-[#EEC1B7]/85 bg-[#EEC1B7]/28 p-3">
+                <div class="rounded-2xl border border-[#EEC1B7] bg-[#EEC1B7]/42 p-3">
                   <div class="mb-1 font-bold text-[#2B303A]">可購買地點與價錢</div>
                   <p class="whitespace-pre-line font-medium text-[#2B303A] line-clamp-3">${escapeHtml(formatLocationsText(item.locationsAndPrice))}</p>
                 </div>
