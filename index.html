@@ -109,7 +109,7 @@
               </svg>
             </button>
             <h1 class="truncate text-lg font-bold tracking-tight text-[#2B303A] sm:text-2xl">♥ 日本好好買 ♥</h1>
-            <span class="shrink-0 rounded-full border border-[#DCD5CC] bg-[#EDB958] px-2 py-0.5 text-[10px] font-bold text-[#2B303A]">v2.7</span>
+            <span class="shrink-0 rounded-full border border-[#DCD5CC] bg-[#EDB958] px-2 py-0.5 text-[10px] font-bold text-[#2B303A]">v2.8</span>
           </div>
 
           <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -175,6 +175,9 @@
           <span class="text-xs font-bold text-[#2B303A]/85">全部</span>
           <span id="stat-total" class="text-sm font-bold leading-none text-[#2B303A] sm:text-base">0</span>
         </button>
+        <button id="btn-toggle-hide-abandoned" type="button" title="隱藏標記為放棄的商品" class="ehon-btn inline-flex shrink-0 items-center gap-1 rounded-2xl bg-white px-3 py-1.5 text-xs font-bold text-[#2B303A] transition hover:bg-[#E27358]/15 sm:px-3.5 sm:py-2">
+          <span>隱藏放棄</span>
+        </button>
         <div class="ml-auto flex shrink-0 items-center gap-1.5">
           <button id="btn-toggle-display-mode" type="button" title="切換縮圖模式 / 詳細模式" aria-label="切換縮圖模式 / 詳細模式" class="ehon-btn inline-flex shrink-0 items-center gap-1 rounded-2xl bg-[#9BB1C4]/45 px-2.5 py-1.5 text-xs font-bold text-[#1E3142] hover:bg-[#9BB1C4]/65 sm:px-3 sm:py-2">
             <span id="btn-display-mode-icon" class="inline-flex items-center"></span>
@@ -203,9 +206,9 @@
           </select>
           <select id="select-review" aria-label="篩選買過心得" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100">
             <option value="全部">全部心得</option>
-            <option value="很好">😋 很好</option>
-            <option value="普通">😐 普通</option>
-            <option value="踩雷">💣 踩雷</option>
+            <option value="很好">很好</option>
+            <option value="普通">普通</option>
+            <option value="踩雷">踩雷</option>
             <option value="none">尚未填寫心得</option>
           </select>
           <select id="select-sort" aria-label="排序方式" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100">
@@ -348,17 +351,13 @@
           <div>
             <label for="field-purchase-status" class="mb-1 block text-sm font-medium text-slate-700">購物進度</label>
             <select id="field-purchase-status" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
-              <option value="尚未列入">尚未列入</option><option value="想買">想買</option><option value="等待入手">等待入手</option><option value="已購買">已購買</option><option value="不考慮">不考慮</option>
+              <option value="想買">想買</option><option value="放棄">放棄</option>
             </select>
           </div>
           <div>
-            <label for="field-purchase-review" class="mb-1 block text-sm font-medium text-slate-700">買過心得（選填）</label>
-            <select id="field-purchase-review" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
-              <option value="">尚未評價</option>
-              <option value="很好">😋 很好</option>
-              <option value="普通">😐 普通</option>
-              <option value="踩雷">💣 踩雷</option>
-            </select>
+            <span class="mb-1 block text-sm font-medium text-slate-700">買過心得（選填）</span>
+            <input type="hidden" id="field-purchase-review" value="" />
+            <div id="form-review-pills" class="flex flex-wrap items-center gap-1.5 pt-0.5"></div>
           </div>
         </div>
 
@@ -583,6 +582,7 @@
       brand: '全部',
       purchaseReview: '全部',
       onlyWantToBuy: false,
+      hideAbandoned: false,
       search: '',
       sortBy: 'newest'
     };
@@ -771,11 +771,11 @@
     }
 
     function purchaseStatusToDb(value) {
-      return ({ '尚未列入':'researching', '想買':'want_to_buy', '等待入手':'waiting_discount', '等待折扣':'waiting_discount', '已購買':'purchased', '不考慮':'not_interested' })[value] || 'researching';
+      return ({ '想買':'want_to_buy', '放棄':'not_interested', '不考慮':'not_interested', '尚未列入':'researching', '等待入手':'waiting_discount', '等待折扣':'waiting_discount', '已購買':'purchased' })[value] || 'want_to_buy';
     }
 
     function purchaseStatusFromDb(value) {
-      return ({ want_to_buy:'想買', researching:'尚未列入', waiting_discount:'等待入手', purchased:'已購買', not_interested:'不考慮' })[value] || '尚未列入';
+      return ({ want_to_buy:'想買', not_interested:'放棄', researching:'想買', waiting_discount:'想買', purchased:'想買' })[value] || '想買';
     }
 
     function normalizeRec(rawRec, score10) {
@@ -1089,6 +1089,7 @@
     function getFilteredItems() {
       const q = filters.search.trim().toLowerCase();
       let list = items.filter(item => {
+        if (filters.hideAbandoned && (item.purchaseStatus === '放棄' || item.purchaseStatus === '不考慮')) return false;
         if (filters.category !== '全部' && item.category !== filters.category) return false;
         if (filters.recommendation !== '全部' && item.recommendation !== filters.recommendation) return false;
         const brandFilter = filters.brand || '全部';
@@ -1149,6 +1150,13 @@
         kpiAll.className = `ehon-btn inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3 py-1.5 text-left sm:px-3.5 sm:py-2 ${
           isAllActive ? 'bg-[#9BB1C4] text-[#1E3142]' : 'bg-white text-[#2B303A] hover:bg-[#9BB1C4]/25'
         }`;
+      }
+      const hideBtn = document.getElementById('btn-toggle-hide-abandoned');
+      if (hideBtn) {
+        hideBtn.className = `ehon-btn inline-flex shrink-0 items-center gap-1 rounded-2xl px-3 py-1.5 text-xs font-bold transition sm:px-3.5 sm:py-2 ${
+          filters.hideAbandoned ? 'bg-[#E27358] text-white' : 'bg-white text-[#2B303A] hover:bg-[#E27358]/15'
+        }`;
+        hideBtn.setAttribute('aria-pressed', filters.hideAbandoned ? 'true' : 'false');
       }
     }
 
@@ -1219,6 +1227,34 @@
       }`;
     }
 
+    function getReviewIconSvg(review, sizeClass = 'h-3.5 w-3.5') {
+      if (review === '很好') {
+        return `<svg class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 10.2c.5-.8 1.5-.8 2 0M13.5 10.2c.5-.8 1.5-.8 2 0"/><path d="M8.5 14.5c1 1.6 2.2 2.2 3.5 2.2s2.5-.6 3.5-2.2"/></svg>`;
+      }
+      if (review === '普通') {
+        return `<svg class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="9.2" cy="10.2" r=".8" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10.2" r=".8" fill="currentColor" stroke="none"/><line x1="9" y1="15" x2="15" y2="15"/></svg>`;
+      }
+      if (review === '踩雷') {
+        return `<svg class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.3 9l2 2m0-2l-2 2M13.7 9l2 2m0-2l-2 2"/><path d="M8.5 15.8c1-1.2 2.2-1.6 3.5-1.6s2.5.4 3.5 1.6"/></svg>`;
+      }
+      return '';
+    }
+
+    function renderReviewPillsHtml(currentReview, itemId = '', isForm = false) {
+      const options = [
+        { val: '很好', active: 'bg-[#A3BEB9] text-[#1F3834] border-[#8AA9A3]', idle: 'bg-[#FAF8F4] text-[#6B7280] border-[#E5DFD7] hover:bg-[#A3BEB9]/25 hover:text-[#1F3834]' },
+        { val: '普通', active: 'bg-[#EDB958]/80 text-[#2B303A] border-[#D9A343]', idle: 'bg-[#FAF8F4] text-[#6B7280] border-[#E5DFD7] hover:bg-[#EDB958]/25 hover:text-[#6B4B12]' },
+        { val: '踩雷', active: 'bg-[#E27358] text-white border-[#C85B41]', idle: 'bg-[#FAF8F4] text-[#6B7280] border-[#E5DFD7] hover:bg-[#E27358]/15 hover:text-[#7D2D1B]' }
+      ];
+      return options.map(opt => {
+        const isActive = currentReview === opt.val;
+        const attrs = isForm
+          ? `data-form-review="${opt.val}"`
+          : `data-action="set-purchase-review" data-id="${escapeHtml(itemId)}" data-review="${opt.val}"`;
+        return `<button type="button" ${attrs} aria-pressed="${isActive ? 'true' : 'false'}" class="inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[11px] font-bold transition ${isActive ? opt.active : opt.idle}">${getReviewIconSvg(opt.val, 'h-3.5 w-3.5')}<span>${opt.val}</span></button>`;
+      }).join('');
+    }
+
     function renderGrid() {
       const grid = document.getElementById('product-grid');
       const empty = document.getElementById('empty-state');
@@ -1276,8 +1312,8 @@
         const showBadge = score10 != null;
         const badgeBg = isSuitable ? 'bg-[#2E4A38]/90 text-white' : 'bg-[#333330]/90 text-white';
         const topBarClass = 'bg-[#EDB958]';
-        const statusPillClass = item.purchaseStatus === '已購買'
-          ? 'bg-[#A3BEB9]/95 text-[#1F3834] border-[#8AA9A3]'
+        const statusPillClass = (item.purchaseStatus === '放棄' || item.purchaseStatus === '不考慮')
+          ? 'bg-[#E27358]/90 text-white border-[#C85B41]'
           : 'bg-[#EDB958]/95 text-[#2B303A] border-[#D9A343]';
         return `
           <article class="group flex flex-col overflow-hidden">
@@ -1362,19 +1398,9 @@
 
               <!-- Card Footer -->
               <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E6E4DC] pt-3">
-                <div class="flex items-center gap-2">
-                  <select data-action="change-purchase-review" data-id="${escapeHtml(item.id)}" aria-label="買過心得" class="cursor-pointer rounded-full border border-[#D8D5CC] px-2.5 py-1 text-[11px] font-medium outline-none ${
-                    item.purchaseReview === '很好' ? 'bg-[#E6ECE8] text-[#2E4A38]'
-                      : item.purchaseReview === '普通' ? 'bg-[#F5EBDC] text-[#6B4E1B]'
-                      : item.purchaseReview === '踩雷' ? 'bg-[#F4E3E1] text-[#6E352E]'
-                      : 'bg-[#F7F6F2] text-[#7A7974]'
-                  }">
-                    <option value="" ${!item.purchaseReview ? 'selected' : ''}>心得：—</option>
-                    <option value="很好" ${item.purchaseReview === '很好' ? 'selected' : ''}>😋 很好</option>
-                    <option value="普通" ${item.purchaseReview === '普通' ? 'selected' : ''}>😐 普通</option>
-                    <option value="踩雷" ${item.purchaseReview === '踩雷' ? 'selected' : ''}>💣 踩雷</option>
-                  </select>
-                  <span class="text-[11px] text-[#7A7974]">${escapeHtml(item.updatedAt || '')}</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${renderReviewPillsHtml(item.purchaseReview || '', item.id, false)}
+                  <span class="ml-0.5 text-[11px] text-[#7A7974]">${escapeHtml(item.updatedAt || '')}</span>
                 </div>
                 ${isViewMode ? '' : `
                 <div class="flex items-center gap-1">
@@ -1587,8 +1613,11 @@
         document.getElementById('field-recommendation').value = normalizeRec(item.recommendation, normalizeScore10(item.suitabilityScore));
         document.getElementById('field-price-num').value = item.priceNumeric || '';
         document.getElementById('field-suitability-score').value = normalizeScore10(item.suitabilityScore) || '';
-        document.getElementById('field-purchase-status').value = (item.purchaseStatus === '研究中' ? '想買' : item.purchaseStatus) || '想買';
+        const mappedStatus = (item.purchaseStatus === '放棄' || item.purchaseStatus === '不考慮') ? '放棄' : '想買';
+        document.getElementById('field-purchase-status').value = mappedStatus;
         document.getElementById('field-purchase-review').value = item.purchaseReview || '';
+        const formRevEl = document.getElementById('form-review-pills');
+        if (formRevEl) formRevEl.innerHTML = renderReviewPillsHtml(item.purchaseReview || '', '', true);
         document.getElementById('field-suitability').value = item.suitability || '';
         document.getElementById('field-reviews').value = item.reviews6m || '';
         document.getElementById('field-review-sources').value = item.reviewSources || '';
@@ -1605,6 +1634,10 @@
         setFormPreview(item.image || '');
       } else {
         document.getElementById('form-modal-title').textContent = '新增商品評估';
+        document.getElementById('field-purchase-status').value = '想買';
+        document.getElementById('field-purchase-review').value = '';
+        const formRevEl = document.getElementById('form-review-pills');
+        if (formRevEl) formRevEl.innerHTML = renderReviewPillsHtml('', '', true);
         document.getElementById('field-research-date').value = new Date().toISOString().slice(0, 10);
       }
 
@@ -1770,6 +1803,20 @@
         renderAll();
       });
 
+      document.getElementById('btn-toggle-hide-abandoned')?.addEventListener('click', () => {
+        filters.hideAbandoned = !filters.hideAbandoned;
+        renderAll();
+      });
+
+      document.getElementById('form-review-pills')?.addEventListener('click', e => {
+        const btn = e.target.closest('[data-form-review]');
+        if (!btn) return;
+        const hiddenInput = document.getElementById('field-purchase-review');
+        const nextVal = hiddenInput.value === btn.dataset.formReview ? '' : btn.dataset.formReview;
+        hiddenInput.value = nextVal;
+        e.currentTarget.innerHTML = renderReviewPillsHtml(nextVal, '', true);
+      });
+
       // Delegated filter pills
       document.getElementById('category-pills').addEventListener('click', e => {
         const btn = e.target.closest('.cat-pill');
@@ -1827,7 +1874,7 @@
       });
 
       function resetFiltersState() {
-        filters = { category: '全部', recommendation: '全部', brand: '全部', purchaseReview: '全部', onlyWantToBuy: false, search: '', sortBy: 'newest' };
+        filters = { category: '全部', recommendation: '全部', brand: '全部', purchaseReview: '全部', onlyWantToBuy: false, hideAbandoned: filters.hideAbandoned, search: '', sortBy: 'newest' };
         document.getElementById('input-search').value = '';
         const brandSel = document.getElementById('select-brand');
         if (brandSel) brandSel.value = '全部';
@@ -1844,12 +1891,12 @@
       async function toggleWantStar(id) {
         const idx = items.findIndex(i => i.id === id);
         if (idx === -1) return;
-        const nextStatus = items[idx].purchaseStatus === '想買' ? '尚未列入' : '想買';
+        const nextStatus = items[idx].purchaseStatus === '想買' ? '放棄' : '想買';
         items[idx].purchaseStatus = nextStatus;
         saveItems();
         renderStats();
         renderGrid();
-        showToast(nextStatus === '想買' ? '★ 已加入「想買」清單' : '已取消「想買」星號');
+        showToast(nextStatus === '想買' ? '★ 已加入「想買」清單' : '已改為「放棄」');
         if (currentUser && supabaseClient) {
           try {
             const { error } = await supabaseClient
@@ -1872,7 +1919,31 @@
         showToast(isViewMode ? '已切換為檢視模式（隱藏編輯與新增刪除）' : '已切換為編輯模式');
       });
 
-      document.getElementById('product-grid').addEventListener('click', e => {
+      document.getElementById('product-grid').addEventListener('click', async e => {
+        const revBtn = e.target.closest('[data-action="set-purchase-review"]');
+        if (revBtn) {
+          const id = revBtn.dataset.id;
+          const idx = items.findIndex(i => i.id === id);
+          if (idx === -1) return;
+          const review = items[idx].purchaseReview === revBtn.dataset.review ? '' : revBtn.dataset.review;
+          items[idx].purchaseReview = review;
+          saveItems();
+          renderStats();
+          renderGrid();
+          if (currentUser && supabaseClient) {
+            try {
+              const { error } = await supabaseClient
+                .from('products')
+                .update({ purchase_review: review || null })
+                .eq('id', id);
+              if (error) throw error;
+            } catch (err) {
+              console.error('Failed to update purchase review:', err);
+              showToast(`雲端心得更新失敗：${err.message || ''}`);
+            }
+          }
+          return;
+        }
         const target = e.target.closest('[data-action]');
         if (!target) return;
         const { action, id } = target.dataset;
@@ -1881,37 +1952,6 @@
         if (isViewMode) return;
         if (action === 'edit') openFormModal(id);
         if (action === 'delete') openConfirmDelete(id);
-      });
-
-      document.getElementById('product-grid').addEventListener('change', async e => {
-        const sel = e.target.closest('[data-action="change-purchase-review"]');
-        if (!sel) return;
-        const id = sel.dataset.id;
-        const idx = items.findIndex(i => i.id === id);
-        if (idx === -1) return;
-        const review = sel.value || '';
-        items[idx].purchaseReview = review;
-        if (review && items[idx].purchaseStatus !== '已購買') {
-          items[idx].purchaseStatus = '已購買';
-        }
-        saveItems();
-        renderStats();
-        renderGrid();
-        if (currentUser && supabaseClient) {
-          try {
-            const { error } = await supabaseClient
-              .from('products')
-              .update({
-                purchase_review: review || null,
-                status: purchaseStatusToDb(items[idx].purchaseStatus)
-              })
-              .eq('id', id);
-            if (error) throw error;
-          } catch (err) {
-            console.error('Failed to update purchase review:', err);
-            showToast(`雲端心得更新失敗：${err.message || ''}`);
-          }
-        }
       });
 
       // Modals close
@@ -2070,10 +2110,9 @@
           document.getElementById('field-suitability-score').value = normalizeScore10(data.suitability_score ?? data.suitabilityScore) || '';
         }
         if (data.purchaseStatus) {
-          const mappedStatus = data.purchaseStatus === '研究中' ? '想買' : String(data.purchaseStatus).trim();
-          const statusEl = document.getElementById('field-purchase-status');
-          const validValues = Array.from(statusEl.options).map(o => o.value);
-          statusEl.value = validValues.includes(mappedStatus) ? mappedStatus : '尚未列入';
+          const raw = String(data.purchaseStatus).trim();
+          const mappedStatus = (raw === '放棄' || raw === '不考慮') ? '放棄' : '想買';
+          document.getElementById('field-purchase-status').value = mappedStatus;
         }
         if (data.suitability || data.suitability_summary) document.getElementById('field-suitability').value = toPlainText(data.suitability || data.suitability_summary);
         if (data.reviews6m || data.review_summary) document.getElementById('field-reviews').value = toPlainText(data.reviews6m || data.review_summary);
@@ -2131,9 +2170,7 @@
           priceNumeric: Number(document.getElementById('field-price-num').value) || 0,
           suitabilityScore: normalizeScore10(document.getElementById('field-suitability-score').value),
           purchaseReview: document.getElementById('field-purchase-review').value || '',
-          purchaseStatus: (document.getElementById('field-purchase-review').value && document.getElementById('field-purchase-status').value === '尚未列入')
-            ? '已購買'
-            : (document.getElementById('field-purchase-status').value || '尚未列入'),
+          purchaseStatus: document.getElementById('field-purchase-status').value || '想買',
           budget: existing?.budget || 0,
           suitability: document.getElementById('field-suitability').value.trim() || '尚未評估',
           reviews6m: document.getElementById('field-reviews').value.trim() || '尚未查詢近六個月評價',
