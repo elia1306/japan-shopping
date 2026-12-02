@@ -17,42 +17,39 @@
       font-display: swap;
     }
     body {
-      font-family: 'Noto Sans TC', 'jf-openhuninn', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #FAF7F2;
-      background-image: radial-gradient(rgba(62, 58, 57, 0.045) 1px, transparent 1px);
-      background-size: 20px 20px;
-      color: #2B2725;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #F7F6F2;
+      color: #333330;
     }
     h1, h2, h3 {
-      font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif;
+      font-family: 'Noto Sans TC', 'jf-openhuninn', sans-serif;
+      letter-spacing: -0.01em;
     }
     .ehon-box {
-      border: 1px solid rgba(43, 39, 37, 0.1) !important;
-      border-radius: 22px !important;
-      background-color: rgba(255, 255, 255, 0.88) !important;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 8px 24px -8px rgba(43, 39, 37, 0.08), 0 1px 2px rgba(43, 39, 37, 0.04);
+      border: 1px solid #E6E4DC !important;
+      border-radius: 20px !important;
+      background-color: #FFFFFF !important;
+      box-shadow: 0 2px 12px rgba(40, 38, 34, 0.04);
     }
     .ehon-btn {
-      border: 1px solid rgba(43, 39, 37, 0.14) !important;
-      box-shadow: 0 2px 6px -1px rgba(43, 39, 37, 0.07);
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, filter 0.14s ease;
+      border: 1px solid #D8D5CC !important;
+      box-shadow: 0 1px 2px rgba(40, 38, 34, 0.04);
+      transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
     }
     .ehon-btn:active {
       transform: scale(0.97);
-      box-shadow: 0 1px 2px rgba(43, 39, 37, 0.06);
     }
     article.group {
-      border: 1px solid rgba(43, 39, 37, 0.1) !important;
-      border-radius: 20px !important;
+      border: 1px solid #E6E4DC !important;
+      border-radius: 18px !important;
       background-color: #FFFFFF !important;
-      box-shadow: 0 6px 20px -6px rgba(43, 39, 37, 0.09), 0 1px 3px rgba(43, 39, 37, 0.04) !important;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+      box-shadow: 0 2px 10px rgba(40, 38, 34, 0.04) !important;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     @media (hover: hover) {
       article.group:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 14px 28px -8px rgba(43, 39, 37, 0.14), 0 2px 6px rgba(43, 39, 37, 0.05) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px -6px rgba(40, 38, 34, 0.1) !important;
       }
     }
     .line-clamp-2 {
@@ -94,47 +91,47 @@
 <body class="min-h-screen antialiased selection:bg-[#F6D27A] selection:text-[#3E3A39]">
 
   <!-- Top Header -->
-  <header class="sticky top-0 z-30 border-b border-[#2B2725]/10 bg-[#FAF7F2]/85 backdrop-blur-md">
+  <header class="sticky top-0 z-30 border-b border-[#E6E4DC] bg-[#F7F6F2]/95 backdrop-blur-md">
     <div class="mx-auto max-w-7xl px-3 py-2.5 sm:px-6 sm:py-3.5 lg:px-8">
       <div class="flex flex-col gap-2">
         <div class="flex items-center justify-between gap-2">
           <div class="flex min-w-0 items-center gap-2.5">
-            <button type="button" onclick="window.location.reload()" title="重新整理頁面" aria-label="重新整理頁面" class="ehon-btn inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F2A497] text-[#2B2725] hover:brightness-95 sm:h-10 sm:w-10">
-              <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <button type="button" onclick="window.location.reload()" title="重新整理頁面" aria-label="重新整理頁面" class="ehon-btn inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#DFEAEE] text-[#2C4A57] hover:brightness-95 sm:h-10 sm:w-10">
+              <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
               </svg>
             </button>
-            <h1 class="truncate text-lg font-bold tracking-tight text-[#2B2725] sm:text-2xl">♥ 日本好好買 ♥</h1>
-            <span class="shrink-0 rounded-full bg-[#2B2725] px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-[#FAF7F2]">v3.0</span>
+            <h1 class="truncate text-base font-bold text-[#333330] sm:text-xl">日本好好買</h1>
+            <span class="shrink-0 rounded-full border border-[#D8D5CC] bg-white px-2 py-0.5 text-[10px] font-medium text-[#7A7974]">v3.1</span>
           </div>
 
           <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <button id="btn-toggle-view-mode" type="button" title="切換檢視/編輯模式" aria-label="切換檢視/編輯模式" class="ehon-btn inline-flex h-9 items-center justify-center gap-1.5 rounded-2xl bg-[#FFFCF6] px-2.5 text-xs font-bold text-[#3E3A39] hover:bg-[#F6D27A]/40 sm:h-auto sm:px-3 sm:py-2 sm:text-sm">
+            <button id="btn-toggle-view-mode" type="button" title="切換檢視/編輯模式" aria-label="切換檢視/編輯模式" class="ehon-btn inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-white px-2.5 text-xs font-medium text-[#4A4A48] hover:bg-[#F2F1EC] sm:h-auto sm:px-3.5 sm:py-1.5 sm:text-sm">
               <span id="btn-view-mode-icon">👁️</span>
               <span id="btn-view-mode-label" class="hidden sm:inline">切換檢視模式</span>
             </button>
-            <button id="btn-open-cloud" type="button" title="雲端同步" aria-label="雲端同步" class="ehon-btn inline-flex h-9 items-center justify-center gap-1.5 rounded-2xl bg-[#A8D3E6] px-2.5 text-xs font-bold text-[#3E3A39] hover:brightness-95 sm:h-auto sm:px-3 sm:py-2 sm:text-sm">
+            <button id="btn-open-cloud" type="button" title="雲端同步" aria-label="雲端同步" class="ehon-btn inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#DFEAEE] px-2.5 text-xs font-medium text-[#2C4A57] hover:brightness-95 sm:h-auto sm:px-3.5 sm:py-1.5 sm:text-sm">
               <span aria-hidden="true">☁️</span>
               <span id="btn-cloud-label" class="hidden sm:inline">雲端同步（本機）</span>
             </button>
-            <label id="btn-quick-upload" for="quick-upload-files" title="快速上傳截圖（可多選）" aria-label="快速上傳截圖" class="ehon-btn inline-flex h-9 cursor-pointer items-center justify-center gap-1 rounded-2xl bg-[#B9DAA5] px-2.5 text-sm font-bold text-[#3E3A39] hover:brightness-95 sm:h-auto sm:px-3 sm:py-2 sm:text-sm">
+            <label id="btn-quick-upload" for="quick-upload-files" title="快速上傳截圖（可多選）" aria-label="快速上傳截圖" class="ehon-btn inline-flex h-9 cursor-pointer items-center justify-center gap-1 rounded-full bg-[#E6ECE8] px-2.5 text-xs font-medium text-[#2E4A38] hover:brightness-95 sm:h-auto sm:px-3.5 sm:py-1.5 sm:text-sm">
               <span aria-hidden="true">📷</span>
               <span class="hidden sm:inline">快速傳圖</span>
             </label>
             <input id="quick-upload-files" type="file" accept="image/*" multiple class="hidden" />
-            <button id="btn-open-add" type="button" title="新增評估商品" aria-label="新增評估商品" class="ehon-btn inline-flex h-9 items-center justify-center gap-1 rounded-2xl bg-[#F2A497] px-2.5 text-sm font-bold text-[#3E3A39] hover:brightness-95 sm:h-auto sm:px-3.5 sm:py-2 sm:text-sm">
+            <button id="btn-open-add" type="button" title="新增評估商品" aria-label="新增評估商品" class="ehon-btn inline-flex h-9 items-center justify-center gap-1 rounded-full bg-[#333330] px-3 text-xs font-medium text-[#F7F6F2] hover:bg-[#4A4A46] sm:h-auto sm:px-4 sm:py-1.5 sm:text-sm">
               <span aria-hidden="true">＋</span>
-              <span class="hidden sm:inline">新增評估商品</span>
+              <span class="hidden sm:inline">新增評估</span>
             </button>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <nav aria-label="切換頁面" class="inline-flex rounded-full border border-[#2B2725]/12 bg-white/80 p-1 text-xs font-bold shadow-sm">
-            <span class="whitespace-nowrap rounded-full bg-[#2B2725] px-3 py-1 text-[#FAF7F2]">推薦好物</span>
-            <a href="https://elia1306.github.io/shopping-evaluator/trip.html" class="whitespace-nowrap rounded-full px-3 py-1 text-[#2B2725]/80 transition hover:bg-[#2B2725]/5 hover:text-[#2B2725]">旅遊工具 ↗</a>
+          <nav aria-label="切換頁面" class="inline-flex rounded-full border border-[#E6E4DC] bg-white p-0.5 text-xs font-medium">
+            <span class="whitespace-nowrap rounded-full bg-[#DFEAEE] px-3 py-1 font-semibold text-[#2C4A57]">推薦好物</span>
+            <a href="https://elia1306.github.io/shopping-evaluator/trip.html" class="whitespace-nowrap rounded-full px-3 py-1 text-[#7A7974] transition hover:text-[#333330]">旅遊工具 ↗</a>
           </nav>
-          <p class="hidden text-xs text-[#3E3A39]/75 sm:block sm:text-sm">圖片收藏 × 個人適合度 × 近六個月評價 × 購買通路</p>
+          <p class="hidden text-xs text-[#7A7974] sm:block">圖片收藏 × 個人適合度 × 近六個月評價 × 購買通路</p>
         </div>
       </div>
     </div>
@@ -1149,15 +1146,15 @@
 
       const kpiWant = document.getElementById('btn-kpi-want');
       if (kpiWant) {
-        kpiWant.className = `ehon-btn inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3 py-1.5 text-left sm:px-3.5 sm:py-2 ${
-          filters.onlyWantToBuy ? 'bg-[#F6D27A]' : 'bg-[#FFFCF6] hover:bg-[#F6D27A]/45'
+        kpiWant.className = `ehon-btn inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-left ${
+          filters.onlyWantToBuy ? 'bg-[#F5EBDC] text-[#6B4E1B]' : 'bg-[#F7F6F2] text-[#4A4A48] hover:bg-[#EFECE4]'
         }`;
       }
       const kpiAll = document.getElementById('btn-kpi-all');
       if (kpiAll) {
         const isAllActive = !filters.onlyWantToBuy && filters.category === '全部' && filters.recommendation === '全部';
-        kpiAll.className = `ehon-btn inline-flex shrink-0 items-center gap-1.5 rounded-2xl px-3 py-1.5 text-left sm:px-3.5 sm:py-2 ${
-          isAllActive ? 'bg-[#B9DAA5]' : 'bg-[#FFFCF6] hover:bg-[#B9DAA5]/35'
+        kpiAll.className = `ehon-btn inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-left ${
+          isAllActive ? 'bg-[#DFEAEE] text-[#2C4A57]' : 'bg-[#F7F6F2] text-[#4A4A48] hover:bg-[#EFECE4]'
         }`;
       }
     }
@@ -1171,10 +1168,10 @@
       const catContainer = document.getElementById('category-pills');
       catContainer.innerHTML = categories.map(cat => {
         const active = filters.category === cat;
-        return `<button type="button" data-cat="${escapeHtml(cat)}" class="cat-pill ehon-btn shrink-0 rounded-2xl px-3 py-1.5 text-xs font-bold sm:px-3.5 sm:py-2 ${
+        return `<button type="button" data-cat="${escapeHtml(cat)}" class="cat-pill ehon-btn shrink-0 rounded-full px-3.5 py-1 text-xs font-medium ${
           active
-            ? 'bg-[#A8D3E6] text-[#3E3A39]'
-            : 'bg-[#FFFCF6] text-[#3E3A39] hover:bg-[#A8D3E6]/35'
+            ? 'bg-[#DFEAEE] text-[#2C4A57] font-semibold'
+            : 'bg-white text-[#5C5B57] hover:bg-[#F2F1EC]'
         }">${escapeHtml(cat)}</button>`;
       }).join('');
 
@@ -1183,10 +1180,10 @@
       recContainer.innerHTML = recs.map(rec => {
         const active = filters.recommendation === rec;
         let cls = active
-          ? 'bg-[#A8D3E6] text-[#3E3A39] border-2 border-[#3E3A39] font-bold'
-          : 'bg-[#FFFCF6] text-[#3E3A39] border-2 border-[#3E3A39]/30 hover:border-[#3E3A39]';
-        if (active && rec === '推薦購買') cls = 'bg-[#B9DAA5] text-[#3E3A39] border-2 border-[#3E3A39] font-bold';
-        if (active && rec === '暫不推薦') cls = 'bg-[#F2A497] text-[#3E3A39] border-2 border-[#3E3A39] font-bold';
+          ? 'bg-[#DFEAEE] text-[#2C4A57] border border-[#B8CDD6] font-semibold'
+          : 'bg-white text-[#5C5B57] border border-[#D8D5CC] hover:bg-[#F2F1EC]';
+        if (active && rec === '推薦購買') cls = 'bg-[#E6ECE8] text-[#2E4A38] border border-[#B8CCC0] font-semibold';
+        if (active && rec === '暫不推薦') cls = 'bg-[#F4E3E1] text-[#6E352E] border border-[#DFC0BC] font-semibold';
 
         return `<button type="button" data-rec="${escapeHtml(rec)}" class="rec-pill rounded-full px-3 py-1 text-xs font-medium transition ${cls}">${escapeHtml(rec)}</button>`;
       }).join('');
