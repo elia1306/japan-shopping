@@ -109,7 +109,7 @@
               </svg>
             </button>
             <h1 class="truncate text-lg font-bold tracking-tight text-[#2B303A] sm:text-2xl">♥ 日本好好買 ♥</h1>
-            <span class="shrink-0 rounded-full border border-[#DCD5CC] bg-[#EDB958] px-2 py-0.5 text-[10px] font-bold text-[#2B303A]">v2.4</span>
+            <span class="shrink-0 rounded-full border border-[#DCD5CC] bg-[#EDB958] px-2 py-0.5 text-[10px] font-bold text-[#2B303A]">v2.5</span>
           </div>
 
           <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -147,7 +147,7 @@
   <main class="mx-auto max-w-7xl px-4 py-5 pb-24 sm:px-6 sm:py-6 sm:pb-10 lg:px-8">
 
     <!-- Personal Profile Banner (Collapsible) -->
-    <section aria-label="個人化設定" class="ehon-box mb-4 !bg-[#EEC1B7]/28 px-4 py-2.5">
+    <section aria-label="個人化設定" class="ehon-box mb-4 !bg-[#EEC1B7]/30 px-4 py-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <button id="btn-toggle-profile" type="button" aria-expanded="false" class="inline-flex items-center gap-2 text-xs font-bold text-[#2B303A] sm:text-sm">
           <span>⚙️ 個人化設定</span>
@@ -1162,19 +1162,13 @@
       const categories = [...baseCategories, ...Array.from(new Set(extraCategories))];
       if (filters.category !== '全部' && !categories.includes(filters.category)) filters.category = '全部';
 
-      const categoryStyles = [
-        { active: 'bg-[#E27358] text-white', idle: 'bg-[#E27358]/16 text-[#7D2D1B] hover:bg-[#E27358]/28', bar: 'bg-[#E27358]' },
-        { active: 'bg-[#EEC1B7] text-[#542B23]', idle: 'bg-[#EEC1B7]/38 text-[#5C2B22] hover:bg-[#EEC1B7]/60', bar: 'bg-[#EEC1B7]' },
-        { active: 'bg-[#EDB958] text-[#2B303A]', idle: 'bg-[#EDB958]/25 text-[#6B4B12] hover:bg-[#EDB958]/42', bar: 'bg-[#EDB958]' },
-        { active: 'bg-[#A3BEB9] text-[#1F3834]', idle: 'bg-[#A3BEB9]/28 text-[#1F3834] hover:bg-[#A3BEB9]/48', bar: 'bg-[#A3BEB9]' },
-        { active: 'bg-[#9BB1C4] text-[#1E3142]', idle: 'bg-[#9BB1C4]/28 text-[#23384B] hover:bg-[#9BB1C4]/48', bar: 'bg-[#9BB1C4]' }
-      ];
       const catContainer = document.getElementById('category-pills');
-      catContainer.innerHTML = categories.map((cat, idx) => {
+      catContainer.innerHTML = categories.map(cat => {
         const active = filters.category === cat;
-        const st = categoryStyles[idx % categoryStyles.length];
         return `<button type="button" data-cat="${escapeHtml(cat)}" class="cat-pill ehon-btn shrink-0 rounded-2xl px-3 py-1.5 text-xs font-bold sm:px-3.5 sm:py-2 ${
-          active ? `${st.active} ring-2 ring-[#2B303A]/25` : st.idle
+          active
+            ? 'bg-[#A3BEB9] text-[#1F3834]'
+            : 'bg-white text-[#2B303A] hover:bg-[#A3BEB9]/25'
         }">${escapeHtml(cat)}</button>`;
       }).join('');
 
@@ -1351,7 +1345,7 @@
               </div>
 
               <div class="flex-1 space-y-2.5 text-xs leading-relaxed text-[#2B303A]">
-                <div class="rounded-2xl border border-[#EDB958]/70 bg-[#EDB958]/28 p-3">
+                <div class="rounded-2xl border border-[#EDB958]/70 bg-[#EDB958]/30 p-3">
                   <div class="mb-1 flex items-center gap-1.5 font-bold text-[#6B4B12]">
                     ${isSuitable ? `<svg class="h-4 w-4 text-[#6B4B12]" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>` : ''}
                     是否適合我
@@ -1359,7 +1353,7 @@
                   <p class="whitespace-pre-line break-words">${escapeHtml(item.suitability)}</p>
                 </div>
 
-                <div class="rounded-2xl border border-[#9BB1C4]/75 bg-[#9BB1C4]/28 p-3">
+                <div class="rounded-2xl border border-[#9BB1C4]/75 bg-[#9BB1C4]/30 p-3">
                   <div class="mb-1 font-bold text-[#23384B]">近六個月評價</div>
                   <p class="line-clamp-3">${escapeHtml(item.reviews6m)}</p>
                 </div>
@@ -1373,7 +1367,7 @@
                   </div>
                 ` : ''}
 
-                <div class="rounded-2xl border border-[#EEC1B7] bg-[#EEC1B7]/42 p-3">
+                <div class="rounded-2xl border border-[#EEC1B7] bg-[#EEC1B7]/40 p-3">
                   <div class="mb-1 font-bold text-[#2B303A]">可購買地點與價錢</div>
                   <p class="whitespace-pre-line font-medium text-[#2B303A] line-clamp-3">${escapeHtml(formatLocationsText(item.locationsAndPrice))}</p>
                 </div>
@@ -1466,7 +1460,7 @@
           ${item.subtitle ? `<p class="mt-1 text-sm text-[#7A7974]">${escapeHtml(item.subtitle)}</p>` : ''}
 
           <div class="mt-6 space-y-4 text-sm leading-relaxed text-[#2B303A]">
-            <div class="rounded-2xl border border-[#EDB958]/60 bg-[#EDB958]/18 p-4">
+            <div class="rounded-2xl border border-[#EDB958]/60 bg-[#EDB958]/20 p-4">
               <h3 class="mb-1 font-bold text-[#6B4B12]">是否適合我</h3>
               <p class="whitespace-pre-line">${escapeHtml(item.suitability)}</p>
             </div>
@@ -1487,7 +1481,7 @@
                   </div>
                 ` : ''}
                 ${Array.isArray(item.cons) && item.cons.length ? `
-                  <div class="rounded-2xl border border-[#E27358]/45 bg-[#E27358]/12 p-4">
+                  <div class="rounded-2xl border border-[#E27358]/45 bg-[#E27358]/15 p-4">
                     <h3 class="mb-1.5 font-bold text-[#7D2D1B]">缺點 / 注意事項</h3>
                     <ul class="list-disc space-y-1 pl-4 text-xs text-[#7D2D1B]">
                       ${item.cons.map(c => `<li>${escapeHtml(c)}</li>`).join('')}
@@ -1506,7 +1500,7 @@
               </div>
             ` : ''}
 
-            <div class="rounded-2xl border border-[#EEC1B7]/85 bg-[#EEC1B7]/28 p-4">
+            <div class="rounded-2xl border border-[#EEC1B7]/85 bg-[#EEC1B7]/30 p-4">
               <h3 class="mb-1 font-bold text-[#2B303A]">可購買地點與價錢</h3>
               <p class="whitespace-pre-line font-medium text-[#2B303A]">${escapeHtml(formatLocationsText(item.locationsAndPrice) || '尚未查詢購買地點與價格')}</p>
               ${Array.isArray(item.purchaseOptions) && item.purchaseOptions.length ? `
