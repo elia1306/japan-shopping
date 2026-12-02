@@ -102,7 +102,7 @@
               </svg>
             </button>
             <h1 class="truncate text-lg font-bold tracking-tight text-[#4A3F35] sm:text-2xl">♥ 日本好好買 ♥</h1>
-            <span class="shrink-0 rounded-full border-2 border-[#8D7B68] bg-[#F6D27A] px-2 py-0.5 text-[10px] font-bold text-[#4A3F35]">v1.1</span>
+            <span class="shrink-0 rounded-full border-2 border-[#8D7B68] bg-[#F6D27A] px-2 py-0.5 text-[10px] font-bold text-[#4A3F35]">v1.2</span>
           </div>
 
           <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -1774,7 +1774,7 @@
         renderAll();
       });
 
-      document.getElementById('rec-pills').addEventListener('click', e => {
+      document.getElementById('rec-pills')?.addEventListener('click', e => {
         const btn = e.target.closest('.rec-pill');
         if (!btn) return;
         filters.recommendation = btn.dataset.rec;
