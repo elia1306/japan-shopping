@@ -109,7 +109,7 @@
               </svg>
             </button>
             <h1 class="truncate text-lg font-bold tracking-tight text-[#24242B] sm:text-2xl">♥ 日本好好買 ♥</h1>
-            <span class="shrink-0 rounded-full border-2 border-[#24242B] bg-[#E35B48] px-2 py-0.5 text-[10px] font-bold text-white">v2.19</span>
+            <span class="shrink-0 rounded-full border-2 border-[#24242B] bg-[#E35B48] px-2 py-0.5 text-[10px] font-bold text-white">v2.20</span>
           </div>
 
           <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -354,7 +354,7 @@
           <div>
             <label for="field-purchase-status" class="mb-1 block text-sm font-medium text-slate-700">購物進度</label>
             <select id="field-purchase-status" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
-              <option value="想買">想買</option><option value="放棄">放棄</option>
+              <option value="尚未列入">尚未選擇</option><option value="想買">想買</option><option value="放棄">放棄</option>
             </select>
           </div>
           <div>
@@ -774,11 +774,11 @@
     }
 
     function purchaseStatusToDb(value) {
-      return ({ '想買':'want_to_buy', '放棄':'not_interested', '不考慮':'not_interested', '尚未列入':'researching', '等待入手':'waiting_discount', '等待折扣':'waiting_discount', '已購買':'purchased' })[value] || 'want_to_buy';
+      return ({ '想買':'want_to_buy', '放棄':'not_interested', '不考慮':'not_interested', '尚未列入':'researching', '等待入手':'waiting_discount', '等待折扣':'waiting_discount', '已購買':'purchased' })[value] || 'researching';
     }
 
     function purchaseStatusFromDb(value) {
-      return ({ want_to_buy:'想買', not_interested:'放棄', researching:'想買', waiting_discount:'想買', purchased:'想買' })[value] || '想買';
+      return ({ want_to_buy:'想買', not_interested:'放棄', researching:'尚未列入', waiting_discount:'尚未列入', purchased:'尚未列入' })[value] || '尚未列入';
     }
 
     function normalizeRec(rawRec, score10) {
@@ -1635,7 +1635,9 @@
         document.getElementById('field-recommendation').value = normalizeRec(item.recommendation, normalizeScore10(item.suitabilityScore));
         document.getElementById('field-price-num').value = item.priceNumeric || '';
         document.getElementById('field-suitability-score').value = normalizeScore10(item.suitabilityScore) || '';
-        const mappedStatus = (item.purchaseStatus === '放棄' || item.purchaseStatus === '不考慮') ? '放棄' : '想買';
+        const mappedStatus = (item.purchaseStatus === '放棄' || item.purchaseStatus === '不考慮')
+          ? '放棄'
+          : (item.purchaseStatus === '想買' ? '想買' : '尚未列入');
         document.getElementById('field-purchase-status').value = mappedStatus;
         document.getElementById('field-purchase-review').value = item.purchaseReview || '';
         const formRevEl = document.getElementById('form-review-pills');
@@ -1656,7 +1658,7 @@
         setFormPreview(item.image || '');
       } else {
         document.getElementById('form-modal-title').textContent = '新增商品評估';
-        document.getElementById('field-purchase-status').value = '想買';
+        document.getElementById('field-purchase-status').value = '尚未列入';
         document.getElementById('field-purchase-review').value = '';
         const formRevEl = document.getElementById('form-review-pills');
         if (formRevEl) formRevEl.innerHTML = renderReviewPillsHtml('', '', true);
@@ -1913,12 +1915,12 @@
       async function toggleWantStar(id) {
         const idx = items.findIndex(i => i.id === id);
         if (idx === -1) return;
-        const nextStatus = items[idx].purchaseStatus === '想買' ? '放棄' : '想買';
+        const nextStatus = items[idx].purchaseStatus === '想買' ? '尚未列入' : '想買';
         items[idx].purchaseStatus = nextStatus;
         saveItems();
         renderStats();
         renderGrid();
-        showToast(nextStatus === '想買' ? '★ 已加入「想買」清單' : '已改為「放棄」');
+        showToast(nextStatus === '想買' ? '★ 已加入「想買」清單' : '已取消「想買」');
         if (currentUser && supabaseClient) {
           try {
             const { error } = await supabaseClient
@@ -1975,12 +1977,12 @@
           const idx = items.findIndex(i => i.id === id);
           if (idx === -1) return;
           const isAbandoned = items[idx].purchaseStatus === '放棄' || items[idx].purchaseStatus === '不考慮';
-          const nextStatus = isAbandoned ? '想買' : '放棄';
+          const nextStatus = isAbandoned ? '尚未列入' : '放棄';
           items[idx].purchaseStatus = nextStatus;
           saveItems();
           renderStats();
           renderGrid();
-          showToast(nextStatus === '放棄' ? '已標記為「放棄」' : '★ 已改回「想買」');
+          showToast(nextStatus === '放棄' ? '已標記為「放棄」' : '已取消「放棄」');
           if (currentUser && supabaseClient) {
             try {
               const { error } = await supabaseClient
@@ -2157,7 +2159,7 @@
         }
         if (data.purchaseStatus) {
           const raw = String(data.purchaseStatus).trim();
-          const mappedStatus = (raw === '放棄' || raw === '不考慮') ? '放棄' : '想買';
+          const mappedStatus = (raw === '放棄' || raw === '不考慮') ? '放棄' : (raw === '想買' ? '想買' : '尚未列入');
           document.getElementById('field-purchase-status').value = mappedStatus;
         }
         if (data.suitability || data.suitability_summary) document.getElementById('field-suitability').value = toPlainText(data.suitability || data.suitability_summary);
