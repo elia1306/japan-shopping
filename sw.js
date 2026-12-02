@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ehon-shopping-v17';
+const CACHE_NAME = 'ehon-shopping-v18';
 
 const CORE_ASSETS = [
   './',
