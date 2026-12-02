@@ -17,35 +17,42 @@
       font-display: swap;
     }
     body {
-      font-family: 'jf-openhuninn', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #FFFCF6;
-      color: #3E3A39;
+      font-family: 'Noto Sans TC', 'jf-openhuninn', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FAF7F2;
+      background-image: radial-gradient(rgba(62, 58, 57, 0.045) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #2B2725;
+    }
+    h1, h2, h3 {
+      font-family: 'jf-openhuninn', 'Noto Sans TC', sans-serif;
     }
     .ehon-box {
-      border: 3px solid #3E3A39 !important;
-      border-radius: 24px !important;
-      box-shadow: 0 4px 0 #3E3A39;
+      border: 1px solid rgba(43, 39, 37, 0.1) !important;
+      border-radius: 22px !important;
+      background-color: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px -8px rgba(43, 39, 37, 0.08), 0 1px 2px rgba(43, 39, 37, 0.04);
     }
     .ehon-btn {
-      border: 2.5px solid #3E3A39 !important;
-      box-shadow: 0 2px 0 #3E3A39;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      border: 1px solid rgba(43, 39, 37, 0.14) !important;
+      box-shadow: 0 2px 6px -1px rgba(43, 39, 37, 0.07);
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, filter 0.14s ease;
     }
     .ehon-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 0 0 #3E3A39;
+      transform: scale(0.97);
+      box-shadow: 0 1px 2px rgba(43, 39, 37, 0.06);
     }
     article.group {
-      border: 3px solid #3E3A39 !important;
-      border-radius: 24px !important;
-      background-color: #FFFCF6 !important;
-      box-shadow: 0 5px 0 #3E3A39 !important;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      border: 1px solid rgba(43, 39, 37, 0.1) !important;
+      border-radius: 20px !important;
+      background-color: #FFFFFF !important;
+      box-shadow: 0 6px 20px -6px rgba(43, 39, 37, 0.09), 0 1px 3px rgba(43, 39, 37, 0.04) !important;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
     }
     @media (hover: hover) {
       article.group:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 7px 0 #3E3A39 !important;
+        transform: translateY(-3px);
+        box-shadow: 0 14px 28px -8px rgba(43, 39, 37, 0.14), 0 2px 6px rgba(43, 39, 37, 0.05) !important;
       }
     }
     .line-clamp-2 {
@@ -87,18 +94,18 @@
 <body class="min-h-screen antialiased selection:bg-[#F6D27A] selection:text-[#3E3A39]">
 
   <!-- Top Header -->
-  <header class="sticky top-0 z-30 border-b-[3px] border-[#3E3A39] bg-[#FFFCF6]">
-    <div class="mx-auto max-w-7xl px-3 py-2.5 sm:px-6 sm:py-4 lg:px-8">
+  <header class="sticky top-0 z-30 border-b border-[#2B2725]/10 bg-[#FAF7F2]/85 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-3 py-2.5 sm:px-6 sm:py-3.5 lg:px-8">
       <div class="flex flex-col gap-2">
         <div class="flex items-center justify-between gap-2">
-          <div class="flex min-w-0 items-center gap-2">
-            <button type="button" onclick="window.location.reload()" title="重新整理頁面" aria-label="重新整理頁面" class="ehon-btn inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-2xl bg-[#F2A497] text-[#3E3A39] hover:brightness-95 sm:h-10 sm:w-10">
-              <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <div class="flex min-w-0 items-center gap-2.5">
+            <button type="button" onclick="window.location.reload()" title="重新整理頁面" aria-label="重新整理頁面" class="ehon-btn inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F2A497] text-[#2B2725] hover:brightness-95 sm:h-10 sm:w-10">
+              <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
               </svg>
             </button>
-            <h1 class="truncate text-lg font-bold tracking-tight text-[#3E3A39] sm:text-2xl">♥ 日本好好買 ♥</h1>
-            <span class="shrink-0 rounded-full border-2 border-[#3E3A39] bg-[#F6D27A] px-2 py-0.5 text-[10px] font-bold text-[#3E3A39]">v2.1</span>
+            <h1 class="truncate text-lg font-bold tracking-tight text-[#2B2725] sm:text-2xl">♥ 日本好好買 ♥</h1>
+            <span class="shrink-0 rounded-full bg-[#2B2725] px-2.5 py-0.5 text-[10px] font-bold tracking-wide text-[#FAF7F2]">v3.0</span>
           </div>
 
           <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -123,9 +130,9 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <nav aria-label="切換頁面" class="inline-flex rounded-2xl border-[2.5px] border-[#3E3A39] bg-[#FFFCF6] p-0.5 text-xs font-bold">
-            <span class="whitespace-nowrap rounded-xl bg-[#F6D27A] px-2.5 py-1 text-[#3E3A39] sm:px-3">推薦好物</span>
-            <a href="https://elia1306.github.io/shopping-evaluator/trip.html" class="whitespace-nowrap rounded-xl px-2.5 py-1 text-[#3E3A39] transition hover:bg-[#B9DAA5]/40 sm:px-3">旅遊工具 ↗</a>
+          <nav aria-label="切換頁面" class="inline-flex rounded-full border border-[#2B2725]/12 bg-white/80 p-1 text-xs font-bold shadow-sm">
+            <span class="whitespace-nowrap rounded-full bg-[#2B2725] px-3 py-1 text-[#FAF7F2]">推薦好物</span>
+            <a href="https://elia1306.github.io/shopping-evaluator/trip.html" class="whitespace-nowrap rounded-full px-3 py-1 text-[#2B2725]/80 transition hover:bg-[#2B2725]/5 hover:text-[#2B2725]">旅遊工具 ↗</a>
           </nav>
           <p class="hidden text-xs text-[#3E3A39]/75 sm:block sm:text-sm">圖片收藏 × 個人適合度 × 近六個月評價 × 購買通路</p>
         </div>
@@ -180,7 +187,7 @@
         <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#3E3A39]/50" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
-        <input id="input-search" type="search" enterkeyhint="search" placeholder="快速搜尋品名、品牌、評價、地點..." class="w-full rounded-2xl border-2 border-[#3E3A39] bg-white py-2 pl-9 pr-3 text-base text-[#3E3A39] placeholder-[#3E3A39]/45 outline-none transition focus:bg-[#FFFCF6] focus:ring-2 focus:ring-[#F6D27A] sm:text-sm" />
+        <input id="input-search" type="search" enterkeyhint="search" placeholder="快速搜尋品名、品牌、評價、地點..." class="w-full rounded-full border border-[#2B2725]/15 bg-white py-2.5 pl-9 pr-4 text-base text-[#2B2725] placeholder-[#2B2725]/40 shadow-inner outline-none transition focus:border-[#2B2725]/40 focus:ring-2 focus:ring-[#F6D27A]/60 sm:text-sm" />
       </div>
       <div id="category-pills" class="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0"></div>
 
@@ -1248,13 +1255,13 @@
           const isPurchased = item.purchaseStatus === '已購買';
           const showCaption = Boolean(item.name && !item.name.startsWith('待評估商品'));
           return `
-            <article class="group relative aspect-square overflow-hidden rounded-2xl border-[2.5px] border-[#3E3A39] bg-white shadow-[0_3px_0_#3E3A39]">
+            <article class="group relative aspect-square overflow-hidden rounded-2xl bg-white">
               ${hasImg
-                ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" class="h-full w-full cursor-pointer object-cover transition duration-200 group-hover:scale-105" data-action="detail" data-id="${escapeHtml(item.id)}" />`
-                : `<div class="flex h-full w-full cursor-pointer flex-col items-center justify-center bg-slate-100 p-3 text-center text-xs font-bold text-slate-400" data-action="detail" data-id="${escapeHtml(item.id)}"><span>尚無圖片</span><span class="mt-1 line-clamp-2 text-[11px] text-slate-500">${escapeHtml(item.name)}</span></div>`
+                ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" class="h-full w-full cursor-pointer object-cover transition duration-300 group-hover:scale-105" data-action="detail" data-id="${escapeHtml(item.id)}" />`
+                : `<div class="flex h-full w-full cursor-pointer flex-col items-center justify-center bg-slate-100/80 p-3 text-center text-xs font-medium text-slate-400" data-action="detail" data-id="${escapeHtml(item.id)}"><span>尚無圖片</span><span class="mt-1 line-clamp-2 text-[11px] text-slate-500">${escapeHtml(item.name)}</span></div>`
               }
-              ${isPurchased ? `<span class="pointer-events-none absolute left-2 top-2 rounded-full border-2 border-[#3E3A39] bg-[#B9DAA5] px-2 py-0.5 text-[10px] font-bold text-[#3E3A39] shadow-[0_1.5px_0_#3E3A39]">已買</span>` : ''}
-              <button type="button" data-action="toggle-star" data-id="${escapeHtml(item.id)}" title="${isWant ? '已列入想買（點擊取消）' : '點擊加星列入想買'}" class="absolute right-2 top-2 rounded-full border-2 border-[#3E3A39] bg-[#FFFCF6]/95 p-1.5 shadow-[0_2px_0_#3E3A39] transition hover:scale-110 ${isWant ? 'text-amber-500' : 'text-slate-400 hover:text-amber-400'}">
+              ${isPurchased ? `<span class="pointer-events-none absolute left-2.5 top-2.5 rounded-full bg-[#B9DAA5]/95 px-2.5 py-0.5 text-[10px] font-bold text-[#2B2725] shadow-sm backdrop-blur-sm">已買</span>` : ''}
+              <button type="button" data-action="toggle-star" data-id="${escapeHtml(item.id)}" title="${isWant ? '已列入想買（點擊取消）' : '點擊加星列入想買'}" class="absolute right-2.5 top-2.5 rounded-full border border-[#2B2725]/10 bg-white/85 p-1.5 shadow-sm backdrop-blur-md transition hover:scale-110 ${isWant ? 'text-amber-500' : 'text-slate-400 hover:text-amber-400'}">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="${isWant ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
                 </svg>
