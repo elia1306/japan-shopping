@@ -40,16 +40,16 @@
       box-shadow: 0 0 0 #E5DFD7;
     }
     article.group {
-      border: 1.5px solid #E8E2DA !important;
+      border: 1.5px solid #A3BEB9 !important;
       border-radius: 22px !important;
       background-color: #FFFFFF !important;
-      box-shadow: 0 4px 14px rgba(43, 48, 58, 0.06) !important;
+      box-shadow: 0 4px 14px rgba(163, 190, 185, 0.18) !important;
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
     @media (hover: hover) {
       article.group:hover {
         transform: translateY(-2px);
-        box-shadow: 0 10px 24px rgba(43, 48, 58, 0.1) !important;
+        box-shadow: 0 10px 24px rgba(163, 190, 185, 0.28) !important;
       }
     }
     .line-clamp-2 {
@@ -109,7 +109,7 @@
               </svg>
             </button>
             <h1 class="truncate text-lg font-bold tracking-tight text-[#2B303A] sm:text-2xl">♥ 日本好好買 ♥</h1>
-            <span class="shrink-0 rounded-full border border-[#DCD5CC] bg-[#EDB958] px-2 py-0.5 text-[10px] font-bold text-[#2B303A]">v2.5</span>
+            <span class="shrink-0 rounded-full border border-[#DCD5CC] bg-[#EDB958] px-2 py-0.5 text-[10px] font-bold text-[#2B303A]">v2.6</span>
           </div>
 
           <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -340,7 +340,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div>
             <label for="field-suitability-score" class="mb-1 block text-sm font-medium text-slate-700">推薦指數 (1–10)</label>
             <input id="field-suitability-score" type="number" min="1" max="10" step="any" placeholder="例：8" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
@@ -359,10 +359,6 @@
               <option value="普通">😐 普通</option>
               <option value="踩雷">💣 踩雷</option>
             </select>
-          </div>
-          <div>
-            <label for="field-budget" class="mb-1 block text-sm font-medium text-slate-700">個人預算上限 (NT$)</label>
-            <input id="field-budget" type="number" min="0" placeholder="例：3000（選填）" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
           </div>
         </div>
 
@@ -1279,16 +1275,7 @@
         const isSuitable = score10 != null && score10 >= 7;
         const showBadge = score10 != null;
         const badgeBg = isSuitable ? 'bg-[#2E4A38]/90 text-white' : 'bg-[#333330]/90 text-white';
-        const catAccentMap = {
-          '化妝品': 'bg-[#E27358]',
-          '保養品': 'bg-[#EEC1B7]',
-          '頭髮': 'bg-[#EDB958]',
-          '生活': 'bg-[#A3BEB9]',
-          '廚房': 'bg-[#9BB1C4]',
-          '衣服': 'bg-[#E27358]',
-          '藥品': 'bg-[#A3BEB9]'
-        };
-        const topBarClass = catAccentMap[item.category] || 'bg-[#9BB1C4]';
+        const topBarClass = 'bg-[#A3BEB9]';
         const statusPillClass = item.purchaseStatus === '已購買'
           ? 'bg-[#A3BEB9]/95 text-[#1F3834] border-[#8AA9A3]'
           : 'bg-[#EDB958]/95 text-[#2B303A] border-[#D9A343]';
@@ -1602,7 +1589,6 @@
         document.getElementById('field-suitability-score').value = normalizeScore10(item.suitabilityScore) || '';
         document.getElementById('field-purchase-status').value = (item.purchaseStatus === '研究中' ? '想買' : item.purchaseStatus) || '想買';
         document.getElementById('field-purchase-review').value = item.purchaseReview || '';
-        document.getElementById('field-budget').value = item.budget || '';
         document.getElementById('field-suitability').value = item.suitability || '';
         document.getElementById('field-reviews').value = item.reviews6m || '';
         document.getElementById('field-review-sources').value = item.reviewSources || '';
@@ -2089,7 +2075,6 @@
           const validValues = Array.from(statusEl.options).map(o => o.value);
           statusEl.value = validValues.includes(mappedStatus) ? mappedStatus : '尚未列入';
         }
-        if (data.budget != null) document.getElementById('field-budget').value = toSafeNum(data.budget);
         if (data.suitability || data.suitability_summary) document.getElementById('field-suitability').value = toPlainText(data.suitability || data.suitability_summary);
         if (data.reviews6m || data.review_summary) document.getElementById('field-reviews').value = toPlainText(data.reviews6m || data.review_summary);
         if (data.reviewSources) document.getElementById('field-review-sources').value = toPlainText(data.reviewSources);
@@ -2149,7 +2134,7 @@
           purchaseStatus: (document.getElementById('field-purchase-review').value && document.getElementById('field-purchase-status').value === '尚未列入')
             ? '已購買'
             : (document.getElementById('field-purchase-status').value || '尚未列入'),
-          budget: Number(document.getElementById('field-budget').value) || 0,
+          budget: existing?.budget || 0,
           suitability: document.getElementById('field-suitability').value.trim() || '尚未評估',
           reviews6m: document.getElementById('field-reviews').value.trim() || '尚未查詢近六個月評價',
           reviewSources: document.getElementById('field-review-sources').value.trim(),
